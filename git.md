@@ -1,5 +1,9 @@
 ##### Stage, Commit and Push
 
+![](https://i.stack.imgur.com/MgaV9.png)
+
+https://stackoverflow.com/questions/2745076/what-are-the-differences-between-git-commit-and-git-push
+
 Why do we need stage?
 > For example, let's say you have a feature partially finished. It's in a stable state, passes all the tests, and could go into production, but you have more work to do on it. You could stage all your changes and then continue to work on the feature.
 >
