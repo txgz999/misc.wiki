@@ -10,3 +10,5 @@ Why do we need stage?
 > Later, you'll have the option to just commit what you staged (and push that commit to the remote repository) or to add your new changes to your staging area and then commit that all at once, or to undo just your new changes and revert your working directory to the state it was in when you staged your changes.
 
 * https://softwareengineering.stackexchange.com/questions/119782/what-does-stage-mean-in-git
+
+VS Code gives user an option to automatically stage all changes and commit them directly.
