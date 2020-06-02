@@ -1,4 +1,4 @@
 Visual Studio | VS Code 
 ------------- | -------
 Intermediate Window | View -> Debug Console 
-View History | 'Open Timeline' in the context menu of a file
+View History | 'Open Timeline' in the file context menu
