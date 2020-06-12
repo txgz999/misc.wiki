@@ -5,6 +5,25 @@ git
 git —-version
 ```
 
+To add version support to a folder, we first navigate to that folder in command line, then run
+```cmd
+git init
+```
+A .git sub folder is created. At this moment, all files in this folder are untracked files
+```cmd
+git —-status // tells if any file changed or any untracked file exists
+```
+
+To add an existing file, say hello.txt, into git, run
+```cmd
+git add hello.txt
+```
+Now this file is under git monitoring. To put it in the local repository, run
+```cmd
+git commit -m "this is a test"
+```
+Notice that the message needs to be in double quotes.
+
 
 
 ##### Stage, Commit and Push
