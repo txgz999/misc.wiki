@@ -1,3 +1,12 @@
+##### Working with Local Repository
+We can use git with local repository alone without having a remote shared repository. I believe git is installed on my machine as part of the Visual Studio Code installation. I can run git commands from command line.
+```cmd
+git
+git —-version
+```
+
+
+
 ##### Stage, Commit and Push
 
 ![](https://i.stack.imgur.com/MgaV9.png)
