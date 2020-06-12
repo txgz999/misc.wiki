@@ -22,8 +22,10 @@ Now this file is under git monitoring. To put it in the local repository, run
 ```cmd
 git commit -m "this is a test"
 ```
-Notice that the message needs to be in double quotes.
-
+Notice that the message needs to be in double quotes. If we want to revise the commit message for the commit we just made, run
+```cmd
+git commit —-amend -m "this is a bug fix"
+Running this command does not create a new commit, it only modify the commit message for the previous commit.
 
 The following commands show all commits in this folder, and all commits regarding one particular file, respectively:
 ```cmd
