@@ -11,8 +11,9 @@ git init
 ```
 A .git sub folder is created. At this moment, all files in this folder are untracked files
 ```cmd
-git —-status // tells if any file changed or any untracked file exists
+git —-status
 ```
+This command tells if any file changed or any untracked file exists.
 
 To add an existing file, say hello.txt, into git, run
 ```cmd
@@ -27,7 +28,7 @@ Notice that the commit message needs to be in double quotes. If we want to revis
 git commit —-amend -m "this is a bug fix"
 Running this command does not create a new commit, it only modify the commit message for the previous commit.
 
-If we modify the file a want to commit again, we still need to run `git add` first before running `git commit`. Here the use of word `add` can be a little confusing. Actually `git add` is a synonym of `git stage`, so we can use the latter if preferred.
+If we modify the file a want to commit again, we still need to run `git add` first before running `git commit`. Here the use of word `add` can be a little confusing. Actually `git add` is a synonym of `git stage`, see https://stackoverflow.com/questions/34175799/differencies-between-git-add-and-git-stage-command. So we can use the latter if preferred.
 
 The following commands show all commits in this folder, and all commits regarding one particular file, respectively:
 ```cmd
