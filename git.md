@@ -29,7 +29,7 @@ git commit —-amend -m "this is a bug fix"
 ```
 Running this command does not create a new commit, it only modify the commit message for the previous commit.
 
-If we modify the file a want to commit again, we still need to run `git add` first before running `git commit`. Here the use of word `add` can be a little confusing. Actually `git add` is a synonym of `git stage`, see https://stackoverflow.com/questions/34175799/differencies-between-git-add-and-git-stage-command. So we can use the latter if preferred.
+If we modify the file a want to commit again, we still need to run `git add` first before running `git commit`. Here the use of word `add` can be a little confusing. Actually `git add` is a synonym of `git stage`, see https://stackoverflow.com/questions/34175799/differencies-between-git-add-and-git-stage-command. So we can instead use the latter if preferred.
 
 The following commands show all commits in this folder, and all commits regarding one particular file, respectively:
 ```cmd
