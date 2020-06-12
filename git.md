@@ -18,14 +18,16 @@ To add an existing file, say hello.txt, into git, run
 ```cmd
 git add hello.txt
 ```
-Now this file is under git monitoring. To put it in the local repository, run
+Now this file is under git index. To put it in the local repository, run
 ```cmd
 git commit -m "this is a test"
 ```
-Notice that the message needs to be in double quotes. If we want to revise the commit message for the commit we just made, run
+Notice that the commit message needs to be in double quotes. If we want to revise the commit message for the commit we just made, run
 ```cmd
 git commit —-amend -m "this is a bug fix"
 Running this command does not create a new commit, it only modify the commit message for the previous commit.
+
+If we modify the file a want to commit again, we still need to run `git add` first before running `git commit`. Here the use of word `add` can be a little confusing. Actually `git add` is a synonym of `git stage`, so we can use the latter if preferred.
 
 The following commands show all commits in this folder, and all commits regarding one particular file, respectively:
 ```cmd
@@ -33,7 +35,7 @@ git log
 git log hello.txt
 ```
 
-
+Another useful command is `git restore`. It is similar to `Undo Pending Changes` in Visual Studio. It rollback the local file to the latest version stored in the git local repository.
 
 ##### Stage, Commit and Push
 
