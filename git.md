@@ -1,4 +1,4 @@
-##### Working with Local Repository
+##### Working with Local Repository from Command Line
 We can use git with local repository alone without having a remote shared repository. I believe git is installed on my machine as part of the Visual Studio Code installation. I can run git commands from command line.
 ```cmd
 git
