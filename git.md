@@ -25,6 +25,13 @@ git commit -m "this is a test"
 Notice that the message needs to be in double quotes.
 
 
+The following commands show all commits in this folder, and all commits regarding one particular file, respectively:
+```cmd
+git log
+git log hello.txt
+```
+
+
 
 ##### Stage, Commit and Push
 
