@@ -14,11 +14,12 @@ To add version support to a folder, we first navigate to that folder in command 
 ```cmd
 git init
 ```
-A .git sub folder is created. At this moment, all files in this folder are untracked files
+A .git sub folder is created. This folder becomes a git local repository.
+
 ```cmd
 git —-status
 ```
-This command tells if any file changed or any untracked file exists.
+This command tells if any file in the folder changed or any untracked file exists. At the beginning, all files are untracked.
 
 To add an existing file, say hello.txt, into git, run
 ```cmd
