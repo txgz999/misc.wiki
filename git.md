@@ -25,7 +25,7 @@ To add an existing file, say hello.txt, into git, run
 ```cmd
 git add hello.txt
 ```
-Now this file is under git index. To put it in the local repository, run
+Now this file is under git staging area (called index). To save it to the git local repository, run
 ```cmd
 git commit -m "this is a test"
 ```
