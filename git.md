@@ -1,5 +1,6 @@
 ##### Books and Resources
 * [Pro Git](https://git-scm.com/book/en/v2)
+  * https://git-scm.com/book/en/v2/Getting-Started-What-is-Git%3F
 * https://stackoverflow.com/questions/8198105/how-does-git-store-files
 
 ##### Working with Local Repository from Command Line
