@@ -45,6 +45,8 @@ git log hello.txt
 
 Another useful command is `git restore`. It is similar to `Undo Pending Changes` in Visual Studio. It rollback the local file to the latest version stored in the git local repository.
 
+![Working tree, staging area, and Git directory](https://git-scm.com/book/en/v2/images/areas.png)
+
 ##### Stage, Commit and Push
 
 ![](https://i.stack.imgur.com/MgaV9.png)
