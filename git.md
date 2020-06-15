@@ -46,6 +46,14 @@ git log hello.txt
 
 Another useful command is `git restore`. It is similar to `Undo Pending Changes` in Visual Studio. It rollback the local file to the latest version stored in the git local repository.
 
+```cmd
+git branch test1
+```
+creates a new branch. To switch to work on that branch, use
+```cmd
+git checkout test1
+```
+
 ![Working tree, staging area, and Git directory](https://git-scm.com/book/en/v2/images/areas.png)
 
 ##### Stage, Commit and Push
