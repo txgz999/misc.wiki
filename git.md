@@ -63,12 +63,13 @@ After we work on a branch, we may want to merge the changes back to the master b
 ```cmd
 git merge test1
 ```
+Sometimes merge cannot be done automatically, for example, when there are changes for the same file in both branches. Git would modify the file in the work folder to contains Chang’s from both places. Then we can edit that file to resolve conflicts manually. After that file contains the content we want, call add then call commit to put it in the current branch of the repository.
 
-We use
+Use
 ```cmd
 git clone gittest gittest1
 ```
-To create a new repository gittest1, copied from the existing repository gittest (called origin). Not every branch is copied. Only the checkout/current/active one is copied. Say I last checked out the test1 branch in gittest repository, then only test1 is copied to the new repository. Then we can work on this local branch independently. If we want to push the local changes back to the test1 branch, call
+to create a new repository gittest1, copied from the existing repository gittest (called origin). Not every branch is copied. Only the checkout/current/active one is copied. Say I last checked out the test1 branch in gittest repository, then only test1 is copied to the new repository. Then we can work on this local branch independently. If we want to push the local changes back to the test1 branch, call
 ```cmd
 git push
 ```
