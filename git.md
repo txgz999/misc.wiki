@@ -8,8 +8,8 @@
 git commands: add (stage), branch, checkout, clone, commit, init, log, merge, push, restore, rm, status
 
 * within current branch: add, checkout, commit, init, restore, rm, status
-* across branches: branch, merge, log
-* between origin branch and local branch: clone, push
+* within a repository: branch, merge, log
+* across repositories: clone, push
 
 We can use git with local repository alone without having a shared repository. I believe git is installed on my machine as part of the Visual Studio Code installation. I can run git commands from command line.
 ```cmd
