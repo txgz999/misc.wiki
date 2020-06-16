@@ -5,7 +5,7 @@
 * https://stackoverflow.com/questions/8198105/how-does-git-store-files
 
 ##### Working with Local Repository from Command Line
-git commands: add (stage), branch, checkout, clone, commit, init, log, merge, push, restore, rm, status
+git commands: add, branch, checkout, clone, commit, init, log, merge, push, restore, rm, status
 
 * within current branch: add, checkout, commit, init, restore, rm, status
 * within a repository: branch, merge, log
