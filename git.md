@@ -59,6 +59,10 @@ Then the work folder contains the content of the test1 branch. If we then checko
 ```cmd
 git branch -d test1
 ```
+After we work on a branch, we may want to merge the changes back to the master branch (or another branch). We need to make all changes in the current branch (test1) are committed, then call `git checkout master` to switch to the master branch, then call
+```cmd
+git merge test1
+```
 
 We use
 ```cmd
