@@ -5,7 +5,7 @@
 * https://stackoverflow.com/questions/8198105/how-does-git-store-files
 
 ##### Working with Local Repository from Command Line
-Key words: (git) add (stage), branch, checkout, clone, commit, init, log, push, status
+git commands: add (stage), branch, checkout, clone, commit, init, log, push, status
 
 We can use git with local repository alone without having a shared repository. I believe git is installed on my machine as part of the Visual Studio Code installation. I can run git commands from command line.
 ```cmd
