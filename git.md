@@ -5,7 +5,7 @@
 * https://stackoverflow.com/questions/8198105/how-does-git-store-files
 
 ##### Working with Local Repository from Command Line
-git commands: add (stage), branch, checkout, clone, commit, init, log, push, status
+git commands: add (stage), branch, checkout, clone, commit, init, log, merge, push, status
 
 We can use git with local repository alone without having a shared repository. I believe git is installed on my machine as part of the Visual Studio Code installation. I can run git commands from command line.
 ```cmd
@@ -55,13 +55,16 @@ creates a new branch. To switch to work on that branch, use
 ```cmd
 git checkout test1
 ```
-Then the work folder contains the content of the test1 branch. If we then checkout master, then the content of the work folder changes immediately to contain the content of the master branch.
+Then the work folder contains the content of the test1 branch. If we then checkout master, then the content of the work folder changes immediately to contain the content of the master branch. To delete a branch, use
+```cmd
+git branch -d test1
+```
 
 We use
 ```cmd
 git clone gittest gittest1
 ```
-To create a repository, copied from an existing repository (called origin). Not every branch is copied. Only the checkout/current/active one is copied. Say I last checked out the test1 branch in gittest repository, then only test1 is copied to the new repository. Then we can work on this local branch independently. If we want to push the local changes back to the test1 branch, call
+To create a new repository gittest1, copied from the existing repository gittest (called origin). Not every branch is copied. Only the checkout/current/active one is copied. Say I last checked out the test1 branch in gittest repository, then only test1 is copied to the new repository. Then we can work on this local branch independently. If we want to push the local changes back to the test1 branch, call
 ```cmd
 git push
 ```
