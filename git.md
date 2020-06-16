@@ -53,6 +53,17 @@ creates a new branch. To switch to work on that branch, use
 ```cmd
 git checkout test1
 ```
+Then the work folder contains the content of the test1 branch. If we then checkout master, then the content of the work folder changes immediately to contain the content of the master branch.
+
+We use
+```cmd
+git clone gittest gittest1
+```
+To create a repository, copied from an existing repository (called origin). Not every branch is copied. Only the checkout/current/active one is copied. Say I last checked out the test1 branch in gittest repository, then only test1 is copied to the new repository. Then we can work on this local branch independently. If we want to push the local changes back to the test1 branch, call
+```cmd
+git push
+```
+Notice when we push the changes from gittest1/test1 to gittest/test1, the latter cannot be checked out at that time, so we need to checkout master in gittest first.
 
 ![Working tree, staging area, and Git directory](https://git-scm.com/book/en/v2/images/areas.png)
 
