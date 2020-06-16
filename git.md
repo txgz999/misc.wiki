@@ -5,7 +5,9 @@
 * https://stackoverflow.com/questions/8198105/how-does-git-store-files
 
 ##### Working with Local Repository from Command Line
-We can use git with local repository alone without having a remote shared repository. I believe git is installed on my machine as part of the Visual Studio Code installation. I can run git commands from command line.
+Key words: (git) add (stage), branch, checkout, clone, commit, init, log, push, status
+
+We can use git with local repository alone without having a shared repository. I believe git is installed on my machine as part of the Visual Studio Code installation. I can run git commands from command line.
 ```cmd
 git
 git —-version
@@ -18,7 +20,7 @@ git init
 A .git sub folder is created. This folder becomes a git local repository.
 
 ```cmd
-git —-status
+git status
 ```
 This command tells if any file in the folder changed or any untracked file exists. At the beginning, all files are untracked.
 
