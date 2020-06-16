@@ -21,7 +21,7 @@ To add version support to a folder, we first navigate to that folder in command 
 ```cmd
 git init
 ```
-A .git sub folder is created. This folder becomes a git local repository.
+A .git sub folder is created. This sub folder becomes a git local repository. The repository contains version control for files in the main folder in a compressed database. The main folder contains the current version of the files for user to work.
 
 ```cmd
 git status
