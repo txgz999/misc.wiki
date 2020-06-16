@@ -7,6 +7,10 @@
 ##### Working with Local Repository from Command Line
 git commands: add (stage), branch, checkout, clone, commit, init, log, merge, push, status
 
+* within current branch: add, checkout, commit, init, status
+* across branches: branch, merge, log
+* between origin branch and local branch: clone, push
+
 We can use git with local repository alone without having a shared repository. I believe git is installed on my machine as part of the Visual Studio Code installation. I can run git commands from command line.
 ```cmd
 git
