@@ -76,7 +76,7 @@ git push
 ```
 Notice when we push the changes from r2/b1 to r1/b1, the latter cannot be checked out at that time, so we need to checkout master in r1 first.
 
-The following commands show commit history of the current branch, commit history of one particular file, and commit history of a branch, respectively:
+The following commands show commit history of the current branch, commit history of one particular file in the current branch, and commit history of a branch, respectively:
 ```cmd
 git log
 git log hello.txt
