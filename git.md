@@ -71,6 +71,14 @@ A merge creates a commit on the current branch with a default commit message. We
 
 Sometimes merge cannot be done automatically, for example, when there are changes for the same file in both branches. Git would modify the file in the work folder to contains Chang’s from both places. Then we can edit that file to resolve conflicts manually. After that file contains the content we want, call add then call commit to put it in the current branch of the repository.
 
+Use `git diff` to find the differences between a commit and the work folder, or between two commits. Each commit has an ID, which can be found by calling `git log —-oneline`, and the latest one can be called Head as well.
+```cmd
+git diff Head
+git diff Head hello.txt
+git diff 85125aa 3effd83
+git diff 85125aa 3effd83 hello.txt
+```
+
 Use
 ```cmd
 git clone r1 r2
