@@ -3,6 +3,7 @@
   * [1.3 Getting Started - What is Git?](https://git-scm.com/book/en/v2/Getting-Started-What-is-Git%3F)
 * http://atlassian.com/git/tutorials
 * https://stackoverflow.com/questions/8198105/how-does-git-store-files
+* http://gitbook.liuhui998.com/index.html
 
 ##### Useful cmd commands
 * cd, cls, del, dir, mkdir
