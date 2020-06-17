@@ -51,15 +51,15 @@ After the commit, the stage area is cleared up. If we modify the file and want t
 
 If we want to throw away current changes, call `git checkout -f` to return the work folder to the latest version committed. If we just want to rollback one particular file, use `git restore`. These commands are similar to the `Undo Pending Changes` action in Visual Studio.
 
-Use
+When we call `git init`, a branch named master is created automatically. If we want to create a new branch, say b1, use
 ```cmd
 git branch b1
 ```
-to create a new branch. To switch to work on that branch, use
+To switch to work on that branch, use
 ```cmd
 git checkout b1
 ```
-Then the work folder contains the content of the b1 branch. If we then checkout master, then the content of the work folder changes immediately to contain the content of the master branch, except files not tracked in the branch to become current are not affected. To delete a branch, use
+Then the changes we make in the work folder, and stage and commit apply to the b1 branch. If we then checkout master, then the content of the work folder is refreshed automatically to contain the content of the master branch, except those files not tracked in the branch to become current are not affected. To delete a branch, use
 ```cmd
 git branch -d b1
 ```
