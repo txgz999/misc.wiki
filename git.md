@@ -42,42 +42,45 @@ git commit —-amend -m "this is a bug fix"
 ```
 Running this command does not create a new commit, it only modify the commit message for the previous commit.
 
-After the commit, the stage area is cleared up. If we modify the file and want to commit again, we need again to run `git add` first before running `git commit`. Actually `git add` is a synonym of `git stage`, see https://stackoverflow.com/questions/34175799/differencies-between-git-add-and-git-stage-command. So we can instead use the latter if preferred.
-
-The following commands show all commits in this folder, and all commits regarding one particular file, respectively:
-```cmd
-git log
-git log hello.txt
-```
+After the commit, the stage area is cleared up. If we modify the file and want to commit again, we need again to run `git add` first before running `git commit`. `git stage` is a synonym of `git add`, see https://stackoverflow.com/questions/34175799/differencies-between-git-add-and-git-stage-command. So we can instead use the former if preferred.
 
 Another useful command is `git restore`. It is similar to `Undo Pending Changes` in Visual Studio. It rollback the local file to the latest version stored in the git local repository.
 
+Use
 ```cmd
-git branch test1
+git branch b1
 ```
-creates a new branch. To switch to work on that branch, use
+to create a new branch. To switch to work on that branch, use
 ```cmd
-git checkout test1
+git checkout b1
 ```
-Then the work folder contains the content of the test1 branch. If we then checkout master, then the content of the work folder changes immediately to contain the content of the master branch. To delete a branch, use
+Then the work folder contains the content of the b1 branch. If we then checkout master, then the content of the work folder changes immediately to contain the content of the master branch. To delete a branch, use
 ```cmd
-git branch -d test1
+git branch -d b1
 ```
-After we work on a branch, we may want to merge the changes back to the master branch (or another branch). We need to make all changes in the current branch (test1) are committed, then call `git checkout master` to switch to the master branch, then call
+After we work on a branch, we may want to merge the changes back to the master branch (or another branch). We need to make all changes in the current branch (b1) are committed, then call `git checkout master` to switch to the master branch, then call
 ```cmd
-git merge test1
+git merge b1
 ```
 Sometimes merge cannot be done automatically, for example, when there are changes for the same file in both branches. Git would modify the file in the work folder to contains Chang’s from both places. Then we can edit that file to resolve conflicts manually. After that file contains the content we want, call add then call commit to put it in the current branch of the repository.
 
 Use
 ```cmd
-git clone gittest gittest1
+git clone r2 r1
 ```
-to create a new repository gittest1, copied from the existing repository gittest (called origin). Not every branch is copied. Only the checkout/current/active one is copied. Say I last checked out the test1 branch in gittest repository, then only test1 is copied to the new repository. Then we can work on this local branch independently. If we want to push the local changes back to the test1 branch, call
+to create a new repository r2, copied from the existing repository r1 (called origin). Not every branch is copied. Only the checkout/current/active one is copied. Say I last checked out the b1 branch in gittest repository, then only b1 is copied to the new repository. Then we can work on this local branch independently. If we want to push the local changes back to the b1 branch, call
 ```cmd
 git push
 ```
-Notice when we push the changes from gittest1/test1 to gittest/test1, the latter cannot be checked out at that time, so we need to checkout master in gittest first.
+Notice when we push the changes from r2/b1 to r1/b1, the latter cannot be checked out at that time, so we need to checkout master in r1 first.
+
+The following commands show commit history of the current branch, commit history of one particular file, and commit history of a branch, respectively:
+```cmd
+git log
+git log hello.txt
+git log b1
+```
+Notice when a new branch is created, all commit history is copied from the current branch.
 
 ![Working tree, staging area, and Git directory](https://git-scm.com/book/en/v2/images/areas.png)
 
