@@ -17,11 +17,11 @@ git
 git —-version
 ```
 
-To add version support to a folder, we first navigate to that folder in command line, then run
+To add version support to a folder (which we call work folder below), we first navigate to that folder in command line, then run
 ```cmd
 git init
 ```
-A .git sub folder is created. This sub folder becomes a git local repository. The repository contains version control for files in the main folder in a compressed database. The main folder contains the current version of the files for user to work.
+A .git sub folder is created. This sub folder becomes a git local repository. Here the word local means not just the repository is in the local machine, it is inside the work folder. This repository contains version control for files in the work folder in a compressed database. The work folder contains the current version of the files for user to work.
 
 ```cmd
 git status
@@ -44,7 +44,7 @@ Running this command does not create a new commit, it only modify the commit mes
 
 After the commit, the stage area is cleared up. If we modify the file and want to commit again, we need again to run `git add` first before running `git commit`. `git stage` is a synonym of `git add`, see https://stackoverflow.com/questions/34175799/differencies-between-git-add-and-git-stage-command. So we can instead use the former if preferred.
 
-Another useful command is `git restore`. It is similar to `Undo Pending Changes` in Visual Studio. It rollback the local file to the latest version stored in the git local repository.
+Another useful command is `git restore`. It is similar to `Undo Pending Changes` in Visual Studio. It rollback the files in the work folder to the latest version stored in the git local repository.
 
 Use
 ```cmd
