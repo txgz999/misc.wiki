@@ -4,6 +4,10 @@
 * http://atlassian.com/git/tutorials
 * https://stackoverflow.com/questions/8198105/how-does-git-store-files
 
+##### Useful cmd commands
+* cd, cls, del, dir, mkdir
+* code
+
 ##### Working with Local Repository from Command Line
 git commands: add, branch, checkout, clone, commit, init, log, merge, push, restore, rm, status
 
