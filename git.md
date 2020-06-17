@@ -80,11 +80,12 @@ git push
 ```
 Notice when we push the changes from r2/b1 to r1/b1, the latter cannot be checked out at that time, so we need to checkout another branch, say master, in r1 first.
 
-The following commands show commit history of the current branch, commit history of one particular file in the current branch, and commit history of a branch, respectively:
+The following commands show commit history of the current branch, commit history of one particular file in the current branch, commit history of a branch, and commit history for all branches, respectively:
 ```cmd
 git log
 git log hello.txt
 git log b1
+git log —-branches
 ```
 When a new branch is created, all commit history is copied from the current branch; when we merge a branch, the commit history of the branch merged in is merged to commit history of the current branch; when we clone a repository, the commit history of the current branch is also copied to the new repository. Notice for long commit history, the command line only shows the last few commits, press enter to see more history, and press q+enter to exit the display mode, see https://stackoverflow.com/questions/9483757/how-to-exit-git-log-or-git-diff. Commit history can be shown in a more compact way using `git log —-oneline`, even the commit number is displayed in a short version there.
 
