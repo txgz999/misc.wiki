@@ -48,7 +48,7 @@ Running this command does not create a new commit, it only modify the commit mes
 
 After the commit, the stage area is cleared up. If we modify the file and want to commit again, we need again to run `git add` first before running `git commit`. `git stage` is a synonym of `git add`, see https://stackoverflow.com/questions/34175799/differencies-between-git-add-and-git-stage-command. So we can instead use the former if preferred.
 
-Another useful command is `git restore`. It is similar to `Undo Pending Changes` in Visual Studio. It rollback the files in the work folder to the latest version stored in the git local repository.
+If we want to throw away current changes, call `git checkout -f` to return the work folder to the latest version committed. If we just want to rollback one particular file, use `git restore`. These commands are similar to the `Undo Pending Changes` action in Visual Studio.
 
 Use
 ```cmd
