@@ -68,13 +68,13 @@ Sometimes merge cannot be done automatically, for example, when there are change
 
 Use
 ```cmd
-git clone r2 r1
+git clone r1 r2
 ```
-to create a new repository r2, copied from the existing repository r1 (called origin). Not every branch is copied. Only the checkout/current/active one is copied. Say I last checked out the b1 branch in gittest repository, then only b1 is copied to the new repository. Then we can work on this local branch independently. If we want to push the local changes back to the b1 branch, call
+to create a new repository r2, copied from the existing repository r1 (called origin). Then we can work on this local branch independently. Not every branch is copied. Only the checkout/current/active one is copied. Say I last checked out the b1 branch in r1, then only b1 is copied to r2. If we want to push the local changes back to r1, call
 ```cmd
 git push
 ```
-Notice when we push the changes from r2/b1 to r1/b1, the latter cannot be checked out at that time, so we need to checkout master in r1 first.
+Notice when we push the changes from r2/b1 to r1/b1, the latter cannot be checked out at that time, so we need to checkout another branch, say master, in r1 first.
 
 The following commands show commit history of the current branch, commit history of one particular file in the current branch, and commit history of a branch, respectively:
 ```cmd
