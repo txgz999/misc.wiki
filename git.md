@@ -62,6 +62,8 @@ After we work on a branch, we may want to merge the changes back to the master b
 ```cmd
 git merge b1
 ```
+A merge creates a commit on the current branch with a default commit message. We can supply an explicit message if necessary `git merge b1 -m "Merge b1 into master"`.
+
 Sometimes merge cannot be done automatically, for example, when there are changes for the same file in both branches. Git would modify the file in the work folder to contains Chang’s from both places. Then we can edit that file to resolve conflicts manually. After that file contains the content we want, call add then call commit to put it in the current branch of the repository.
 
 Use
