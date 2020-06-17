@@ -70,7 +70,7 @@ Use
 ```cmd
 git clone r1 r2
 ```
-to create a new repository r2, copied from the existing repository r1 (called origin). Then we can work on this local branch independently. Not every branch is copied. Only the checkout/current/active one is copied. Say I last checked out the b1 branch in r1, then only b1 is copied to r2. If we want to push the local changes back to r1, call
+to create a new repository r2, copied from the existing repository r1 (called origin). Then we can work on this local branch independently. Not every branch is copied. Only the checkout/current/active one is copied. Say I last checked out the b1 branch in r1, then only b1 is copied to r2. So in our example, r2 contains no master branch, only the b1 branch. If we want to push the local changes back to r1, call
 ```cmd
 git push
 ```
@@ -82,7 +82,7 @@ git log
 git log hello.txt
 git log b1
 ```
-When a new branch is created, all commit history is copied from the current branch; and when we merge a branch, the commit history of the branch merged in is merged to commit history of the current branch. Notice for long commit history, the command line only shows the last few commits, press enter to see more history, and press q+enter to exit the display mode, see https://stackoverflow.com/questions/9483757/how-to-exit-git-log-or-git-diff.
+When a new branch is created, all commit history is copied from the current branch; when we merge a branch, the commit history of the branch merged in is merged to commit history of the current branch; when we clone a repository, the commit history of the current branch is also copied to the new repository. Notice for long commit history, the command line only shows the last few commits, press enter to see more history, and press q+enter to exit the display mode, see https://stackoverflow.com/questions/9483757/how-to-exit-git-log-or-git-diff.
 
 ![Working tree, staging area, and Git directory](https://git-scm.com/book/en/v2/images/areas.png)
 
