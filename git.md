@@ -80,7 +80,7 @@ git log
 git log hello.txt
 git log b1
 ```
-Notice when a new branch is created, all commit history is copied from the current branch.
+When a new branch is created, all commit history is copied from the current branch; and when we merge a branch, the commit history of the branch merged in is merged to commit history of the current branch. Notice for long commit history, the command line only shows the last few commits, press enter to see more history, and press q+enter to exit the display mode, see https://stackoverflow.com/questions/9483757/how-to-exit-git-log-or-git-diff.
 
 ![Working tree, staging area, and Git directory](https://git-scm.com/book/en/v2/images/areas.png)
 
