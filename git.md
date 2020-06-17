@@ -7,6 +7,7 @@
 ##### Useful cmd commands
 * cd, cls, del, dir, mkdir
 * code
+* q
 
 ##### Working with Local Repository from Command Line
 git commands: add, branch, checkout, clone, commit, init, log, merge, push, restore, rm, stash, status
