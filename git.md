@@ -86,7 +86,7 @@ git log
 git log hello.txt
 git log b1
 ```
-When a new branch is created, all commit history is copied from the current branch; when we merge a branch, the commit history of the branch merged in is merged to commit history of the current branch; when we clone a repository, the commit history of the current branch is also copied to the new repository. Notice for long commit history, the command line only shows the last few commits, press enter to see more history, and press q+enter to exit the display mode, see https://stackoverflow.com/questions/9483757/how-to-exit-git-log-or-git-diff. Commit history can be shown in a more compact way using `git log —-oneline`.
+When a new branch is created, all commit history is copied from the current branch; when we merge a branch, the commit history of the branch merged in is merged to commit history of the current branch; when we clone a repository, the commit history of the current branch is also copied to the new repository. Notice for long commit history, the command line only shows the last few commits, press enter to see more history, and press q+enter to exit the display mode, see https://stackoverflow.com/questions/9483757/how-to-exit-git-log-or-git-diff. Commit history can be shown in a more compact way using `git log —-oneline`, even the commit number is displayed in a short version there.
 
 Stash (隐藏) is another useful feature. When we call
 ```cmd
