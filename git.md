@@ -66,13 +66,13 @@ So files are stored in three places:
 1. repository: many copies
 
 Unless explicitly stated, 3 below means the latest commit in 3:
-* 1 => 2: use `add`
+* 1 => 2: use `add` with file name. Use `add *` to apply to all files
 * 2 => 3: use `commit`
-* 1 <= 2: use `checkout`
+* 1 <= 2: use `checkout`. Use `checkout *` to apply to all files
 * 2 <= 3: use `reset`. 1 is not affected
-* 1&2 <= 3: `restore`
-* 1&2 <= 3: `checkout head`
-* 1&2 <= a commit: `checkout` with the commit number
+* 1&2 <= 3: `restore` with file name
+* 1&2 <= 3: `checkout head` with file name
+* 1&2 <= a commit: `checkout` with the commit number and file name
 
 Use `git diff` to find the differences between the working tree, the staging area, and all commits in the repository:
 ```cmd
