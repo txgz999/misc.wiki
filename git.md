@@ -32,21 +32,21 @@ A .git sub folder is created. This sub folder becomes a git local repository. He
 ```cmd
 git status
 ```
-This command tells if any file in the folder changed or any untracked file exists. At the beginning, all files are untracked.
+This command tells if any tracked file in the work folder changed or any untracked file exists. At the beginning, all files are untracked.
 
 To add an existing file, say hello.txt, into git, run
 ```cmd
 git add hello.txt
 ```
-first, which adds this file to the stage area (called index), a place that records what to be included in the next commit. Then run
+first, which adds this file to the staging area (called index), a place that records what to be included in the next commit. Then run
 ```cmd
 git commit -m "this is a test"
 ```
-to saves the changes from the stage area to the local repository. Notice that the commit message needs to be in double quotes. If we want to revise the commit message for the commit we just made, run
+to saves the changes from the staging area to the local repository. Notice that the commit message needs to be in double quotes. If we want to revise the commit message for the commit we just made, run
 ```cmd
 git commit —-amend -m "this is a bug fix"
 ```
-Running this command does not create a new commit, it only modify the commit message for the previous commit.
+Running this command does not create a new commit, it only modifies the commit message for the last commit.
 
 After the commit, the stage area is cleared up. If we modify the file and want to commit again, we need again to run `git add` first before running `git commit`. `git stage` is a synonym of `git add`, see https://stackoverflow.com/questions/34175799/differencies-between-git-add-and-git-stage-command. So we can instead use the former if preferred.
 
