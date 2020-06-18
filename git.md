@@ -4,6 +4,7 @@
 * http://atlassian.com/git/tutorials
 * https://stackoverflow.com/questions/8198105/how-does-git-store-files
 * http://gitbook.liuhui998.com/index.html
+* https://medium.com/@lucasmaurer/git-gud-the-working-tree-staging-area-and-local-repo-a1f0f4822018
 
 ##### Useful cmd commands
 * cd, cls, del, dir, mkdir
