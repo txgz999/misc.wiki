@@ -62,11 +62,14 @@ So files are stored in three places:
 1. staging area: 1 copy
 1. repository: many copies
 
-Now let’s just consider the latest version in 3.
-* To sync 2 by 1, use `add`; to sync 3 by 2, use `commit`; there is no way to sync 3 by 1 directly
-* To sync 1 by 2 (i.e. discard changes made in the working directory after last staging), use `checkout`
-* To sync 2 by 3, use `reset`. 1 is not affected
-* To sync 1 and 2 by 3, use `restore`
+Unless explicitly stated, 3 below means the latest commit in 3:
+* 1 => 2: use `add`
+* 2 => 3: use `commit`
+* 1 <= 2: use `checkout`
+* 2 <= 3: use `reset`. 1 is not affected
+* 1&2 <= 3: `restore`
+* 1&2 <= 3: `checkout head`
+* 1&2 <= any commit in 3: `checkout` with the commit number
 
 It is possible that certain files or sub directories in the working directory should not be under version control, one such example is the compiled files. To avoid `git status` mentions these untracked files/directories, and `git add *` to include them to the staging area, we better explicitly indicate to exclude these files/directories from git by creating a file .gitignore to list these files and directories. Notice this file itself should a tracked file.
 
