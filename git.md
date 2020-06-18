@@ -81,6 +81,10 @@ git diff 85125aa 3effd83
 git diff 85125aa 3effd83 hello.txt
 ```
 
+* compare working copy with staging area: `git diff`
+* compare working copy with latest commit: `got diff head`
+* compare staging area with latest commit: `git diff —-cached`
+
 ##### Working across branches in a repository
 
 When we call `git init`, a branch named master is created automatically. If we want to create a new branch, say b1, use
