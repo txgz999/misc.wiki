@@ -51,11 +51,14 @@ git commit —-amend -m "this is a bug fix"
 After the commit, the stage area is cleared up. If we modify the file and want to commit again, we need again to run `git add` first before running `git commit`. `git stage` is a synonym of `git add`, see https://stackoverflow.com/questions/34175799/differencies-between-git-add-and-git-stage-command. So we can instead use the former if preferred.
 
 So files are stored in three places:
-* working directory: 1 copy
-* staging area: 1 copy
-* repository: many copies
+1. working directory: 1 copy
+1. staging area: 1 copy
+1. repository: many copies
 
-If we want to throw away current changes made after the latest commit, call `git checkout -f` to return the working directory to the latest version committed. If we just want to rollback one particular file, use `git restore` with the file name. These commands are similar to the `Undo Pending Changes` action in Visual Studio. If we want to throw away current changes made after staging, call `git checkout` with the file name.
+Now let’s just consider the latest version in 3.
+* To sync 2 by 1, use `add`; to sync 3 by 2, use `commit`; there is no way to sync 3 by 1 directly
+* To sync 1 by 2 (i.e. discard changes made in the working directory after last staging), use `checkout`
+* To sync 1 by 3 and remove from 2 (i.e. ignore the local change after last commit, and remove it from staging area) use `restore`
 
 It is possible that certain files or sub directories in the working directory should not be under version control, one such example is the compiled files. To avoid `git status` mentions these untracked files/directories, and `git add *` to include them to the staging area, we better explicitly indicate to exclude these files/directories from git by creating a file .gitignore to list these files and directories. Notice this file itself should a tracked file.
 
