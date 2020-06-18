@@ -58,7 +58,8 @@ So files are stored in three places:
 Now let’s just consider the latest version in 3.
 * To sync 2 by 1, use `add`; to sync 3 by 2, use `commit`; there is no way to sync 3 by 1 directly
 * To sync 1 by 2 (i.e. discard changes made in the working directory after last staging), use `checkout`
-* To sync 1 by 3 and remove from 2 (i.e. ignore the local change after last commit, and remove it from staging area) use `restore`
+* To remove from 2, use `reset`. 1 is not affected. It is not meaningful to sync 2 by 3, which is practically the same as remove from 2
+* To sync 1 by 3 and remove from 2 (i.e. ignore the local change after last commit, and remove it from staging area) use `restore`. If the file is not staged, then `restore` and `checkout` do the same thing
 
 It is possible that certain files or sub directories in the working directory should not be under version control, one such example is the compiled files. To avoid `git status` mentions these untracked files/directories, and `git add *` to include them to the staging area, we better explicitly indicate to exclude these files/directories from git by creating a file .gitignore to list these files and directories. Notice this file itself should a tracked file.
 
