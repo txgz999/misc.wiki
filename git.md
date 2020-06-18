@@ -23,7 +23,7 @@ git
 git —-version
 ```
 
-To add version support to a directory (which we call working folder below), we first navigate to that folder in command line, then run
+To add version support to a directory (which we call working directory below), we first navigate to that directory in command line, then run
 ```cmd
 git init
 ```
@@ -57,7 +57,7 @@ So files are stored in three places:
 
 If we want to throw away current changes made after the latest commit, call `git checkout -f` to return the working directory to the latest version committed. If we just want to rollback one particular file, use `git restore` with the file name. These commands are similar to the `Undo Pending Changes` action in Visual Studio. If we want to throw away current changes made after staging, call `git checkout` with the file name.
 
-It is possible that certain files or folders in the working directory should not be under version control, one such example is the compiled files. To avoid `git status` mentions these untracked files/directories, and `git add *` to include them to the staging area, we better explicitly indicate to exclude these files/directories from git by creating a file .gitignore to list these files and directories. Notice this file itself should a tracked file.
+It is possible that certain files or sub directories in the working directory should not be under version control, one such example is the compiled files. To avoid `git status` mentions these untracked files/directories, and `git add *` to include them to the staging area, we better explicitly indicate to exclude these files/directories from git by creating a file .gitignore to list these files and directories. Notice this file itself should a tracked file.
 
 ##### Working across branches in a repository
 
@@ -114,7 +114,7 @@ Stash (隐藏) is another useful feature. When we call
 ```cmd
 git stash
 ```
-All the tracked files are recorded to a separate place called a stash. The working folder is refreshed with the last committed content. Call `git stash apply` to apply the conten in the stash to the working folder, causing a merge of current content and stashed content. Call `git stash list` to see all stashes. Each stash has an index number based on the order these stashes were created, and the latest one has index number 0. We can supply an index number when calling `git stash apply` to bring any particular stash back. Stash is created from the current content of the files tracked in the current branch in the working directory, so its content depends on the branch that was current when the stash was created. But the stash does not record the stage of the branch. Once created, a stash belongs to the repository. We can apply a stash to the working folder no matter if the current branch is the same as the one when the stash was created. If we want to undo the stash apply, call `git checkout -f` to return the working folder to the last east commit.
+All the tracked files are recorded to a separate place called a stash. The working directory is refreshed with the last committed content. Call `git stash apply` to apply the conten in the stash to the working directory, causing a merge of current content and stashed content. Call `git stash list` to see all stashes. Each stash has an index number based on the order these stashes were created, and the latest one has index number 0. We can supply an index number when calling `git stash apply` to bring any particular stash back. Stash is created from the current content of the files tracked in the current branch in the working directory, so its content depends on the branch that was current when the stash was created. But the stash does not record the stage of the branch. Once created, a stash belongs to the repository. We can apply a stash to the working directory no matter if the current branch is the same as the one when the stash was created. If we want to undo the stash apply, call `git checkout -f` to return the working directory to the last east commit.
 
 Unlike branch, stash does not hold history. Two stashes cannot be merged. It is just a snapshot of the tracked file inside the working directory, so we can recover them back. Consider when we switch branch, the working directory is refreshed by the content of the branch that becomes current. Then how can we prevent the lose of the current not committed changes? Git requires us either commit or stash the current changes before allowing us to switch branch.
 
