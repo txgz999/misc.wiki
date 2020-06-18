@@ -50,7 +50,7 @@ Running this command does not create a new commit, it only modifies the commit m
 
 After the commit, the stage area is cleared up. If we modify the file and want to commit again, we need again to run `git add` first before running `git commit`. `git stage` is a synonym of `git add`, see https://stackoverflow.com/questions/34175799/differencies-between-git-add-and-git-stage-command. So we can instead use the former if preferred.
 
-If we want to throw away current changes, call `git checkout -f` to return the working folder to the latest version committed. If we just want to rollback one particular file, use `git restore`. These commands are similar to the `Undo Pending Changes` action in Visual Studio.
+If we want to throw away current changes made after the latest commit, call `git checkout -f` to return the working folder to the latest version committed. If we just want to rollback one particular file, use `git restore` with the file name. These commands are similar to the `Undo Pending Changes` action in Visual Studio. If we want to throw away current changes made after staging, call `git checkout` with the file name.
 
 When we call `git init`, a branch named master is created automatically. If we want to create a new branch, say b1, use
 ```cmd
