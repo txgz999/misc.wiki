@@ -30,6 +30,8 @@ git init
 ```
 A .git sub directory is created. This sub directory becomes a git local repository. Here the word local means not just the repository is in the local machine, it is inside the working directory. This repository contains version control for files in the working directory in a compressed database. The working directory contains the current version of the files for user to work.
 
+It is possible that certain files or sub directories in the working directory should not be under version control, one such example is the compiled files. To avoid git status mentions these untracked files/directories, and git add * to include them to the staging area, we better explicitly indicate to exclude these files/directories from git control by creating a file .gitignore to list these files and directories. Notice this file itself should a tracked file. We call all the tracked files and sub directories in the working directory together a working tree.
+
 ##### Working in the current branch
 ```cmd
 git status
@@ -48,8 +50,6 @@ to saves the changes from the staging area to the local repository. Notice that 
 ```cmd
 git commit —-amend -m "this is a bug fix"
 ```
-
-It is possible that certain files or sub directories in the working directory should not be under version control, one such example is the compiled files. To avoid `git status` mentions these untracked files/directories, and `git add *` to include them to the staging area, we better explicitly indicate to exclude these files/directories from git by creating a file .gitignore to list these files and directories. Notice this file itself should a tracked file. We call all the tracked files and sub directories in the working directory together a working tree.
 
 The following commands show commit history of the working tree and the commit history of one particular file, respectively:
 ```cmd
