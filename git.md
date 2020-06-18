@@ -30,14 +30,9 @@ git init
 ```
 A .git sub directory is created. This sub directory becomes a git local repository. Here the word local means not just the repository is in the local machine, it is inside the working directory. This repository contains version control for files in the working directory in a compressed database. The working directory contains the current version of the files for user to work.
 
-It is possible that certain files or sub directories in the working directory should not be under version control, one such example is the compiled files. To avoid git status mentions these untracked files/directories, and git add * to include them to the staging area, we better explicitly indicate to exclude these files/directories from git control by creating a file .gitignore to list these files and directories. Notice this file itself should a tracked file. We call all the tracked files and sub directories in the working directory together a working tree.
+It is possible that certain files or sub directories in the working directory should not be under version control, one such example is the compiled files. To avoid showing them up in various git commands or adding them to git by mistake, we better explicitly indicate to exclude these files/directories from git control. We can do that by creating a file .gitignore to list these files and directories. Notice this file itself should a tracked file. We call all the tracked files and sub directories in the working directory together a working tree.
 
 ##### Working in the current branch
-```cmd
-git status
-```
-This command tells if any tracked file in the working directory changed or any untracked file exists. At the beginning, all files are untracked.
-
 To add an existing file, say hello.txt, into git, run
 ```cmd
 git add hello.txt
@@ -60,10 +55,16 @@ Notice that each commit has a commit number that is used when we want to refer t
 
 After calling `commit`, the stage area is in sync with the latest commit in the repository. It is not empty as we may imagine, see the discussion in https://stackoverflow.com/questions/52044294/git-commit-will-move-copy-files-from-staging-area-to-local-branch. If we modify the file and want to commit again, we need again to run `git add` first before running `git commit`. `git stage` is a synonym of `git add`, see https://stackoverflow.com/questions/34175799/differencies-between-git-add-and-git-stage-command. So we can instead use the former if preferred.
 
-So files are stored in three places:
+The command
+```cmd
+git status
+```
+tells if any file in the working tree has been changed after the last commit or after adding it to stage, or any untracked file in the working directory exists except those listed in .gitignore. At the beginning, all files are untracked.
+
+So tracked files are stored in three places:
 1. working tree: 1 copy
 1. staging area: 1 copy
-1. repository: many copies
+1. repository: multiple copies
 
 Unless explicitly stated, 3 below means the latest commit in 3:
 * 1 => 2: use `add` with file name. Use `add *` to apply to all files
