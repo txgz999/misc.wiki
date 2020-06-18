@@ -51,7 +51,7 @@ After the commit, the stage area is cleared up. If we modify the file and want t
 
 If we want to throw away current changes made after the latest commit, call `git checkout -f` to return the working folder to the latest version committed. If we just want to rollback one particular file, use `git restore` with the file name. These commands are similar to the `Undo Pending Changes` action in Visual Studio. If we want to throw away current changes made after staging, call `git checkout` with the file name.
 
-It is possible that certain files or folders in the working folder should not be under version control, one such example is the compiled files. To avoid `git status` mentions these untracked files/folders, and `git add *` to include them to the staging area, we better explicitly indicate to exclude these files/folders from git by creating a file .gitignore to list these files and folders.
+It is possible that certain files or folders in the working folder should not be under version control, one such example is the compiled files. To avoid `git status` mentions these untracked files/folders, and `git add *` to include them to the staging area, we better explicitly indicate to exclude these files/folders from git by creating a file .gitignore to list these files and folders. Notice this file itself should a tracked file.
 
 When we call `git init`, a branch named master is created automatically. If we want to create a new branch, say b1, use
 ```cmd
