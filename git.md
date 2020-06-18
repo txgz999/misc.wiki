@@ -14,7 +14,7 @@
 git commands: add, branch, checkout, clone, commit, init, log, merge, push, reset, restore, revert, rm, stash, status
 
 * working within current branch: add, commit, diff, init, log, reset, restore, revert, rm, stash, status
-* working across branches within a repository: branch, checkout, merge
+* working across branches within a repository: branch, checkout, diff, log, merge, status
 * working across repositories: clone, fetch, pull, push
 
 We can use git with local repository alone without having a shared repository. I believe git is installed on my machine as part of the Visual Studio Code installation. I can run git commands from command line.
@@ -47,6 +47,17 @@ to saves the changes from the staging area to the local repository. Notice that 
 ```cmd
 git commit —-amend -m "this is a bug fix"
 ```
+
+The following commands show commit history of the working folder and the commit history of one particular file, respectively:
+```cmd
+git log
+git log hello.txt
+```
+Notice that each commit has an ID that is used when we what to refer to this commit in a git command. There is also a shorter version:
+```cmd
+got log —-oneline
+```
+Notice it contains a shorter version of the commit ID.
 
 After the commit, the stage area is in sync with the latest commit in the repository. It is not empty as we may imagine, see the discussion in https://stackoverflow.com/questions/52044294/git-commit-will-move-copy-files-from-staging-area-to-local-branch. If we modify the file and want to commit again, we need again to run `git add` first before running `git commit`. `git stage` is a synonym of `git add`, see https://stackoverflow.com/questions/34175799/differencies-between-git-add-and-git-stage-command. So we can instead use the former if preferred.
 
@@ -105,7 +116,7 @@ git push
 ```
 Notice when we push the changes from r2/b1 to r1/b1, the latter cannot be checked out at that time, so we need to checkout another branch, say master, in r1 first.
 
-The following commands show commit history of the current branch, commit history of one particular file in the current branch, commit history of a branch, and commit history for all branches, respectively:
+The `log` command discussed can be used to display the commit history of the current branch, the commit history of one particular file in the current branch, the commit history of a branch, and the commit history for all branches, respectively, as below:
 ```cmd
 git log
 git log hello.txt
