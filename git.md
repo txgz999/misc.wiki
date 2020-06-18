@@ -96,9 +96,9 @@ Stash (隐藏) is another useful feature. When we call
 ```cmd
 git stash
 ```
-All tracked files are recorded to a separate place called a stash. The working tree is refreshed with the last committed content. Call `git stash apply` to apply the content in the stash to the working tree, which causes a merge of current content and stashed content. Call `git stash list` to see all stashes. Each stash has an index number based on the order these stashes were created, and the latest one has index number 0. We can supply an index number when calling `git stash apply` to bring any particular stash back to the working tree. If we simply want to throw away changes in the working tree after the stash is created, then we can avoid the merge by deleting the working tree first before calling git stash apply.
+All tracked files are recorded to a separate place called a stash. The working tree is refreshed with the last committed content. Call `git stash apply` to apply the content in the stash to the working tree, which causes a merge of current content and stashed content. Call `git stash list` to see all stashes. Each stash has an index number based on the order these stashes were created, and the latest one has index number 0. We can supply an index number when calling `git stash apply` to bring any particular stash back to the working tree. If we simply want to throw away changes in the working tree after the stash is created, then we can avoid the merge by deleting the working tree first before calling `git stash apply`.
 
-Stash is created from the current content of the files tracked in the current branch in the working tree, so its content depends on the branch that was current when the stash was created. Stash does not record the staging area of the branch. Once created, a stash belongs to the repository not to a particular branch. We can apply a stash to the working tree no matter if the current branch is the same as the one when the stash was created.
+A stash does not include the staging area when it is created. Therefore when we apply it back to the working tree, the current staging area is not affected.
 
 ##### Working across branches in a repository
 
@@ -126,7 +126,9 @@ Sometimes merge cannot be done automatically, for example, when there are change
 
 When we merge a branch to another, the commit history of the branch merged in is merged to commit history of the current branch.
 
-Comparing branch with stash, stash does not hold history. Two stashes cannot be merged. Stash is just a snapshot of the working tree, so we can recover them back. Consider when we switch branch, the working tree is refreshed by the content of the branch that becomes current. Then how can we prevent the lose of the current not committed changes? Git requires us either commit or stash the current changes before allowing us to switch branch.
+Comparing branch with stash, stash does not hold history. Two stashes cannot be merged. Stash is just a snapshot of the working tree, so we can recover them back. Consider when we switch branch, the working tree is refreshed by the content of the branch that becomes current. Then how can we prevent the lose of the current not committed changes? For this purpose, git requires us either commit or stash the current changes before allowing us to switch branch.
+
+Stash is created from the current content of the files tracked in the current branch in the working tree, so its content depends on the branch that was current when the stash was created. Once created, a stash belongs to the repository not to a particular branch. We can apply a stash to the working tree no matter if the current branch is the same as the one when the stash was created.
 
 ##### Working across repositories
 
