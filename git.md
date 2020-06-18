@@ -23,16 +23,16 @@ git
 git —-version
 ```
 
-To add version support to a folder (which we call work folder below), we first navigate to that folder in command line, then run
+To add version support to a folder (which we call working folder below), we first navigate to that folder in command line, then run
 ```cmd
 git init
 ```
-A .git sub folder is created. This sub folder becomes a git local repository. Here the word local means not just the repository is in the local machine, it is inside the work folder. This repository contains version control for files in the work folder in a compressed database. The work folder contains the current version of the files for user to work.
+A .git sub folder is created. This sub folder becomes a git local repository. Here the word local means not just the repository is in the local machine, it is inside the working folder. This repository contains version control for files in the working folder in a compressed database. The working folder contains the current version of the files for user to work.
 
 ```cmd
 git status
 ```
-This command tells if any tracked file in the work folder changed or any untracked file exists. At the beginning, all files are untracked.
+This command tells if any tracked file in the working folder changed or any untracked file exists. At the beginning, all files are untracked.
 
 To add an existing file, say hello.txt, into git, run
 ```cmd
@@ -50,7 +50,7 @@ Running this command does not create a new commit, it only modifies the commit m
 
 After the commit, the stage area is cleared up. If we modify the file and want to commit again, we need again to run `git add` first before running `git commit`. `git stage` is a synonym of `git add`, see https://stackoverflow.com/questions/34175799/differencies-between-git-add-and-git-stage-command. So we can instead use the former if preferred.
 
-If we want to throw away current changes, call `git checkout -f` to return the work folder to the latest version committed. If we just want to rollback one particular file, use `git restore`. These commands are similar to the `Undo Pending Changes` action in Visual Studio.
+If we want to throw away current changes, call `git checkout -f` to return the working folder to the latest version committed. If we just want to rollback one particular file, use `git restore`. These commands are similar to the `Undo Pending Changes` action in Visual Studio.
 
 When we call `git init`, a branch named master is created automatically. If we want to create a new branch, say b1, use
 ```cmd
@@ -60,7 +60,7 @@ To switch to work on that branch, use
 ```cmd
 git checkout b1
 ```
-Then the changes we make in the work folder, and stage and commit apply to the b1 branch. If we then checkout master, then the content of the work folder is refreshed automatically to contain the content of the master branch, except those files not tracked in the branch to become current are not affected. To delete a branch, use
+Then the changes we make in the working folder, and stage and commit apply to the b1 branch. If we then checkout master, then the content of the working folder is refreshed automatically to contain the content of the master branch, except those files not tracked in the branch to become current are not affected. To delete a branch, use
 ```cmd
 git branch -d b1
 ```
@@ -70,7 +70,7 @@ git merge b1
 ```
 A merge creates a commit on the current branch with a default commit message. We can supply an explicit message if necessary: `git merge b1 -m "Merge b1 into master"`.
 
-Sometimes merge cannot be done automatically, for example, when there are changes for the same file in both branches. Git would modify the file in the work folder to contains Chang’s from both places. Then we can edit that file to resolve conflicts manually. After that file contains the content we want, call add then call commit to put it in the current branch of the repository.
+Sometimes merge cannot be done automatically, for example, when there are changes for the same file in both branches. Git would modify the file in the working folder to contains Chang’s from both places. Then we can edit that file to resolve conflicts manually. After that file contains the content we want, call add then call commit to put it in the current branch of the repository.
 
 Use `git diff` to find the differences between a commit and the work folder, or between two commits. Each commit has an ID, which can be found by calling `git log —-oneline`, and the latest one can be called Head as well.
 ```cmd
@@ -103,9 +103,9 @@ Stash (隐藏) is another useful feature. When we call
 ```cmd
 git stash
 ```
-All the tracked files are recorded to a separate place called a stash. The work folder is refreshed with the last committed content. Call `git stash apply` to apply the conten in the stash to the work folder, causing a merge of current content and stashed content. Call `git stash list` to see all stashes. Each stash has an index number based on the order these stashes were created, and the latest one has index number 0. We can supply an index number when calling `git stash apply` to bring any particular stash back. Stash is created from the current content of the files tracked in the current branch in the work folder, so its content depends on the branch that was current when the stash was created. But the stash does not record the stage of the branch. Once created, a stash belongs to the repository. We can apply a stash to the work folder no matter if the current branch is the same as the one when the stash was created. If we want to undo the stash apply, call `git checkout -f` to return the work folder to the last east commit.
+All the tracked files are recorded to a separate place called a stash. The work folder is refreshed with the last committed content. Call `git stash apply` to apply the conten in the stash to the work folder, causing a merge of current content and stashed content. Call `git stash list` to see all stashes. Each stash has an index number based on the order these stashes were created, and the latest one has index number 0. We can supply an index number when calling `git stash apply` to bring any particular stash back. Stash is created from the current content of the files tracked in the current branch in the working folder, so its content depends on the branch that was current when the stash was created. But the stash does not record the stage of the branch. Once created, a stash belongs to the repository. We can apply a stash to the working folder no matter if the current branch is the same as the one when the stash was created. If we want to undo the stash apply, call `git checkout -f` to return the work folder to the last east commit.
 
-Unlike branch, stash does not hold history. Two stashes cannot be merged. It is just a snapshot of the tracked file inside work folder, so we can recover them back. Consider when we switch branch, the work folder is refreshed by the content of the branch that becomes current. Then how can we prevent the lose of the current not committed changes? Git requires us either commit or stash the current changes before allowing us to switch branch.
+Unlike branch, stash does not hold history. Two stashes cannot be merged. It is just a snapshot of the tracked file inside the working folder, so we can recover them back. Consider when we switch branch, the working folder is refreshed by the content of the branch that becomes current. Then how can we prevent the lose of the current not committed changes? Git requires us either commit or stash the current changes before allowing us to switch branch.
 
 ![Working tree, staging area, and Git directory](https://git-scm.com/book/en/v2/images/areas.png)
 
