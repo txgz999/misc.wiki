@@ -83,11 +83,13 @@ git diff 85125aa 3effd83 hello.txt
 where numbers above represent commit numbers. In summary,
 * compare working copy with staging area: `git diff`
 * compare working copy with latest commit: `git diff head`
-* compare staging area with latest commit: `git diff —-cached`
+* compare staging area with latest commit: `git diff —-staged`
 * compare working copy with commit 85125aa: `git diff 85125aa`
-* compare stage area with commit 85125aa: `git diff —-cached 85125aa`
+* compare stage area with commit 85125aa: `git diff —-staged 85125aa`
 * compare latest commit with commit 85125aa: `git diff 85125aa 3effd83`
 * compare commit 85125aa with commit 3effd83: `got diff 85125aa 3effd83`
+
+The parameter `staged` above means the staging area, and is equivalent to `cached`.
 
 Stash (隐藏) is another useful feature. When we call
 ```cmd
