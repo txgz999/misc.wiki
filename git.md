@@ -10,11 +10,11 @@
 * code
 * q
 
-##### Working with Local Repository from Command Line
+### Working with Local Repository from Command Line
 git commands: add, branch, checkout, clone, commit, init, log, merge, push, restore, revert, rm, stash, status
 
 * working within current branch: add, commit, diff, init, log, restore, revert, rm, stash, status
-* working within a repository: branch, checkout, merge
+* working across branches within a repository: branch, checkout, merge
 * working across repositories: clone, fetch, pull, push
 
 We can use git with local repository alone without having a shared repository. I believe git is installed on my machine as part of the Visual Studio Code installation. I can run git commands from command line.
@@ -29,6 +29,7 @@ git init
 ```
 A .git sub folder is created. This sub folder becomes a git local repository. Here the word local means not just the repository is in the local machine, it is inside the working folder. This repository contains version control for files in the working folder in a compressed database. The working folder contains the current version of the files for user to work.
 
+##### Working within the current branch
 ```cmd
 git status
 ```
@@ -52,6 +53,8 @@ After the commit, the stage area is cleared up. If we modify the file and want t
 If we want to throw away current changes made after the latest commit, call `git checkout -f` to return the working folder to the latest version committed. If we just want to rollback one particular file, use `git restore` with the file name. These commands are similar to the `Undo Pending Changes` action in Visual Studio. If we want to throw away current changes made after staging, call `git checkout` with the file name.
 
 It is possible that certain files or folders in the working folder should not be under version control, one such example is the compiled files. To avoid `git status` mentions these untracked files/folders, and `git add *` to include them to the staging area, we better explicitly indicate to exclude these files/folders from git by creating a file .gitignore to list these files and folders. Notice this file itself should a tracked file.
+
+##### Working across branches in a repository
 
 When we call `git init`, a branch named master is created automatically. If we want to create a new branch, say b1, use
 ```cmd
@@ -80,6 +83,8 @@ git diff Head hello.txt
 git diff 85125aa 3effd83
 git diff 85125aa 3effd83 hello.txt
 ```
+
+##### Working across repositories
 
 Use
 ```cmd
