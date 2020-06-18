@@ -70,6 +70,14 @@ Now let’s just consider the latest version in 3.
 
 It is possible that certain files or sub directories in the working directory should not be under version control, one such example is the compiled files. To avoid `git status` mentions these untracked files/directories, and `git add *` to include them to the staging area, we better explicitly indicate to exclude these files/directories from git by creating a file .gitignore to list these files and directories. Notice this file itself should a tracked file.
 
+Use git diff to find the differences between a commit and the working directory, or between two commits.
+```cmd
+git diff Head
+git diff Head hello.txt
+git diff 85125aa 3effd83
+git diff 85125aa 3effd83 hello.txt
+```
+
 ##### Working across branches in a repository
 
 When we call `git init`, a branch named master is created automatically. If we want to create a new branch, say b1, use
@@ -91,14 +99,6 @@ git merge b1
 A merge creates a commit on the current branch with a default commit message. We can supply an explicit message if necessary: `git merge b1 -m "Merge b1 into master"`.
 
 Sometimes merge cannot be done automatically, for example, when there are changes for the same file in both branches. Git would modify the file in the working directory to contains Chang’s from both places. Then we can edit that file to resolve conflicts manually. After that file contains the content we want, call add then call commit to put it in the current branch of the repository.
-
-Use `git diff` to find the differences between a commit and the working directory, or between two commits. Each commit has an ID, which can be found by calling `git log —-oneline`, and the latest one can be called Head as well.
-```cmd
-git diff Head
-git diff Head hello.txt
-git diff 85125aa 3effd83
-git diff 85125aa 3effd83 hello.txt
-```
 
 ##### Working across repositories
 
