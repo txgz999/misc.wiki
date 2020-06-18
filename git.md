@@ -68,9 +68,8 @@ So files are stored in three places:
 Unless explicitly stated, 3 below means the latest commit in 3:
 * 1 => 2: use `add` with file name. Use `add *` to apply to all files
 * 2 => 3: use `commit`
-* 1 <= 2: use `checkout`. Use `checkout *` to apply to all files
-* 2 <= 3: use `reset`. 1 is not affected
-* 1&2 <= 3: `restore` with file name
+* 1 <= 2: use `checkout` or `restore`. Use `checkout *` or `restore *` to apply to all files
+* 2 <= 3: use `reset` with file name. 1 is not affected. Use `reset` without file name means apply to all files
 * 1&2 <= 3: `checkout head` with file name
 * 1&2 <= a commit: `checkout` with the commit number and file name
 
