@@ -53,11 +53,7 @@ The following commands show commit history of the working folder and the commit 
 git log
 git log hello.txt
 ```
-Notice that each commit has an ID that is used when we what to refer to this commit in a git command. There is also a shorter version:
-```cmd
-got log —-oneline
-```
-Notice it contains a shorter version of the commit ID.
+Notice that each commit has a commit number that is used when we want to refer to this commit in a git command. The commit history can be shown in a more compact way using `git log —-oneline`, even the commit number is displayed in a short version there.
 
 After the commit, the stage area is in sync with the latest commit in the repository. It is not empty as we may imagine, see the discussion in https://stackoverflow.com/questions/52044294/git-commit-will-move-copy-files-from-staging-area-to-local-branch. If we modify the file and want to commit again, we need again to run `git add` first before running `git commit`. `git stage` is a synonym of `git add`, see https://stackoverflow.com/questions/34175799/differencies-between-git-add-and-git-stage-command. So we can instead use the former if preferred.
 
@@ -123,7 +119,7 @@ git log hello.txt
 git log b1
 git log —-branches
 ```
-When a new branch is created, all commit history is copied from the current branch; when we merge a branch, the commit history of the branch merged in is merged to commit history of the current branch; when we clone a repository, the commit history of the current branch is also copied to the new repository. Notice for long commit history, the command line only shows the last few commits, press enter to see more history, and press q to exit the display mode. Commit history can be shown in a more compact way using `git log —-oneline`, even the commit number is displayed in a short version there.
+When a new branch is created, all commit history is copied from the current branch; when we merge a branch, the commit history of the branch merged in is merged to commit history of the current branch; when we clone a repository, the commit history of the current branch is also copied to the new repository. Notice for long commit history, the command line only shows the last few commits, press enter to see more history, and press q to exit the display mode.
 
 Stash (隐藏) is another useful feature. When we call
 ```cmd
