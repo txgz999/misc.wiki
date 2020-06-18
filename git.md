@@ -123,3 +123,6 @@ Why do we need stage?
 * https://softwareengineering.stackexchange.com/questions/119782/what-does-stage-mean-in-git
 
 VS Code gives user an option to automatically stage all changes and commit them directly.
+
+###### IDE Support
+* Android Studio: https://javapapers.com/android/android-studio-git-tutorial/
