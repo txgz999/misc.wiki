@@ -48,7 +48,9 @@ to saves the changes from the staging area to the local repository. Notice that 
 git commit —-amend -m "this is a bug fix"
 ```
 
-The following commands show commit history of the working folder and the commit history of one particular file, respectively:
+It is possible that certain files or sub directories in the working directory should not be under version control, one such example is the compiled files. To avoid `git status` mentions these untracked files/directories, and `git add *` to include them to the staging area, we better explicitly indicate to exclude these files/directories from git by creating a file .gitignore to list these files and directories. Notice this file itself should a tracked file. We call all the tracked files and sub directories in the working directory together a working tree.
+
+The following commands show commit history of the working tree and the commit history of one particular file, respectively:
 ```cmd
 git log
 git log hello.txt
@@ -58,7 +60,7 @@ Notice that each commit has a commit number that is used when we want to refer t
 After the commit, the stage area is in sync with the latest commit in the repository. It is not empty as we may imagine, see the discussion in https://stackoverflow.com/questions/52044294/git-commit-will-move-copy-files-from-staging-area-to-local-branch. If we modify the file and want to commit again, we need again to run `git add` first before running `git commit`. `git stage` is a synonym of `git add`, see https://stackoverflow.com/questions/34175799/differencies-between-git-add-and-git-stage-command. So we can instead use the former if preferred.
 
 So files are stored in three places:
-1. working directory: 1 copy
+1. working tree: 1 copy
 1. staging area: 1 copy
 1. repository: many copies
 
@@ -71,7 +73,7 @@ Unless explicitly stated, 3 below means the latest commit in 3:
 * 1&2 <= 3: `checkout head`
 * 1&2 <= a commit: `checkout` with the commit number
 
-It is possible that certain files or sub directories in the working directory should not be under version control, one such example is the compiled files. To avoid `git status` mentions these untracked files/directories, and `git add *` to include them to the staging area, we better explicitly indicate to exclude these files/directories from git by creating a file .gitignore to list these files and directories. Notice this file itself should a tracked file.
+
 
 Use `git diff` to find the differences between the working directory, the staging area, and all commits:
 ```cmd
