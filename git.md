@@ -115,7 +115,9 @@ git merge b1
 ```
 A merge creates a commit on the current branch with a default commit message. We can supply an explicit message if necessary: `git merge b1 -m "Merge b1 into master"`.
 
-Sometimes merge cannot be done automatically, for example, when there are changes for the same file in both branches. Git would modify the file in the working directory to contains Chang’s from both places. Then we can edit that file to resolve conflicts manually. After that file contains the content we want, call add then call commit to put it in the current branch of the repository.
+Sometimes merge cannot be done automatically, for example, when there are changes for the same file in both branches. Git would modify the file in the working directory to contains changes from both places. Then we can edit that file to resolve conflicts manually. After that file contains the content we want, call `add` then call `commit` to put it in the current branch of the repository.
+
+Comparing branch with stash, stash does not hold history. Two stashes cannot be merged. Stash is just a snapshot of the tracked files inside the working directory, so we can recover them back. Consider when we switch branch, the working directory is refreshed by the content of the branch that becomes current. Then how can we prevent the lose of the current not committed changes? Git requires us either commit or stash the current changes before allowing us to switch branch.
 
 ##### Working across repositories
 
@@ -137,8 +139,6 @@ git log b1
 git log —-branches
 ```
 When a new branch is created, all commit history is copied from the current branch; when we merge a branch, the commit history of the branch merged in is merged to commit history of the current branch; when we clone a repository, the commit history of the current branch is also copied to the new repository.
-
-Unlike branch, stash does not hold history. Two stashes cannot be merged. It is just a snapshot of the tracked file inside the working directory, so we can recover them back. Consider when we switch branch, the working directory is refreshed by the content of the branch that becomes current. Then how can we prevent the lose of the current not committed changes? Git requires us either commit or stash the current changes before allowing us to switch branch.
 
 ![Working tree, staging area, and Git directory](https://git-scm.com/book/en/v2/images/areas.png)
 
