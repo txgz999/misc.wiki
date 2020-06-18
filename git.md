@@ -12,9 +12,9 @@
 * q
 
 ### Working with Local Repository from Command Line
-git commands: add, branch, checkout, clone, commit, init, log, merge, push, reset, restore, revert, rm, show, stash, status
+git commands: add, branch, checkout, clone, commit, init, log, ls-tree, merge, push, reset, restore, revert, rm, show, stash, status
 
-* working within current branch: add, commit, diff, init, log, reset, restore, revert, rm, show, stash, status
+* working within current branch: add, commit, diff, init, log, ls-tree, reset, restore, revert, rm, show, stash, status
 * working across branches within a repository: branch, checkout, diff, log, merge, status
 * working across repositories: clone, fetch, pull, push
 
@@ -56,7 +56,7 @@ The following commands show commit history of the working tree and the commit hi
 git log
 git log hello.txt
 ```
-Notice that each commit has a commit number that is used when we want to refer to this commit in a git command. For long commit history, the command line only shows the last few commits, press enter to see more history, and press q to exit the display mode. The commit history can also be shown in a more compact way using `git log —-oneline`, even the commit number is displayed in a short version there. Use `git show` with a commit number to see details of a commit.
+Notice that each commit has a commit number that is used when we want to refer to this commit in a git command. For long commit history, the command line only shows the last few commits, press enter to see more history, and press q to exit the display mode. The commit history can also be shown in a more compact way using `git log —-oneline`, even the commit number is displayed in a short version there. Use `git show` with a commit number to see what changes are made in that commit, and `git ls-tree` with a commit number to see what files are included in that commit, even if there is no change to some of these files in that commit.
 
 After calling `commit`, the stage area is in sync with the latest commit in the repository. It is not empty as we may imagine, see the discussion in https://stackoverflow.com/questions/52044294/git-commit-will-move-copy-files-from-staging-area-to-local-branch. If we modify the file and want to commit again, we need again to run `git add` first before running `git commit`. `git stage` is a synonym of `git add`, see https://stackoverflow.com/questions/34175799/differencies-between-git-add-and-git-stage-command. So we can instead use the former if preferred.
 
