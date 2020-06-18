@@ -89,6 +89,12 @@ where numbers above represent commit numbers. In summary,
 * compare latest commit with commit 85125aa: `git diff 85125aa 3effd83`
 * compare commit 85125aa with commit 3effd83: `got diff 85125aa 3effd83`
 
+Stash (隐藏) is another useful feature. When we call
+```cmd
+git stash
+```
+All tracked files are recorded to a separate place called a stash. The working directory is refreshed with the last committed content. Call `git stash apply` to apply the content in the stash to the working directory, which causes a merge of current content and stashed content. Call `git stash list` to see all stashes. Each stash has an index number based on the order these stashes were created, and the latest one has index number 0. We can supply an index number when calling `git stash apply` to bring any particular stash back to the working directory. Stash is created from the current content of the files tracked in the current branch in the working directory, so its content depends on the branch that was current when the stash was created. Stash does not record the staging area of the branch. Once created, a stash belongs to the repository. We can apply a stash to the working directory no matter if the current branch is the same as the one when the stash was created.
+
 ##### Working across branches in a repository
 
 When we call `git init`, a branch named master is created automatically. If we want to create a new branch, say b1, use
@@ -131,12 +137,6 @@ git log b1
 git log —-branches
 ```
 When a new branch is created, all commit history is copied from the current branch; when we merge a branch, the commit history of the branch merged in is merged to commit history of the current branch; when we clone a repository, the commit history of the current branch is also copied to the new repository.
-
-Stash (隐藏) is another useful feature. When we call
-```cmd
-git stash
-```
-All the tracked files are recorded to a separate place called a stash. The working directory is refreshed with the last committed content. Call `git stash apply` to apply the conten in the stash to the working directory, causing a merge of current content and stashed content. Call `git stash list` to see all stashes. Each stash has an index number based on the order these stashes were created, and the latest one has index number 0. We can supply an index number when calling `git stash apply` to bring any particular stash back. Stash is created from the current content of the files tracked in the current branch in the working directory, so its content depends on the branch that was current when the stash was created. But the stash does not record the stage of the branch. Once created, a stash belongs to the repository. We can apply a stash to the working directory no matter if the current branch is the same as the one when the stash was created. If we want to undo the stash apply, call `git checkout -f` to return the working directory to the last east commit.
 
 Unlike branch, stash does not hold history. Two stashes cannot be merged. It is just a snapshot of the tracked file inside the working directory, so we can recover them back. Consider when we switch branch, the working directory is refreshed by the content of the branch that becomes current. Then how can we prevent the lose of the current not committed changes? Git requires us either commit or stash the current changes before allowing us to switch branch.
 
