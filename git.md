@@ -73,7 +73,7 @@ Unless explicitly stated, 3 below means the latest commit in 3:
 
 It is possible that certain files or sub directories in the working directory should not be under version control, one such example is the compiled files. To avoid `git status` mentions these untracked files/directories, and `git add *` to include them to the staging area, we better explicitly indicate to exclude these files/directories from git by creating a file .gitignore to list these files and directories. Notice this file itself should a tracked file.
 
-Use git diff to find the differences between a commit and the working directory, or between two commits.
+Use `git diff` to find the differences between a commit and the working directory, or between two commits.
 ```cmd
 git diff Head
 git diff Head hello.txt
