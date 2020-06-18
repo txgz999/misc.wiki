@@ -101,6 +101,8 @@ When we call `git init`, a branch named master is created automatically. If we w
 ```cmd
 git branch b1
 ```
+When a new branch is created, all commit history is copied from the current branch.
+
 To switch to work on that branch, use
 ```cmd
 git checkout b1
@@ -117,6 +119,8 @@ A merge creates a commit on the current branch with a default commit message. We
 
 Sometimes merge cannot be done automatically, for example, when there are changes for the same file in both branches. Git would modify the file in the working directory to contains changes from both places. Then we can edit that file to resolve conflicts manually. After that file contains the content we want, call `add` then call `commit` to put it in the current branch of the repository.
 
+When we merge a branch to another, the commit history of the branch merged in is merged to commit history of the current branch.
+
 Comparing branch with stash, stash does not hold history. Two stashes cannot be merged. Stash is just a snapshot of the tracked files inside the working directory, so we can recover them back. Consider when we switch branch, the working directory is refreshed by the content of the branch that becomes current. Then how can we prevent the lose of the current not committed changes? Git requires us either commit or stash the current changes before allowing us to switch branch.
 
 ##### Working across repositories
@@ -125,7 +129,9 @@ Use
 ```cmd
 git clone r1 r2
 ```
-to create a new repository r2, copied from the existing repository r1 (called origin). Then we can work on this local branch independently. Not every branch is copied. Only the checkout/current/active one is copied. Say I last checked out the b1 branch in r1, then only b1 is copied to r2. So in our example, r2 contains no master branch, only the b1 branch. If we want to push the local changes back to r1, call
+to create a new repository r2, copied from the existing repository r1 (called origin). Then we can work on this local branch independently. Not every branch is copied. Only the checkout/current/active one is copied. The commit history of that branch is also copied. Say I last checked out the b1 branch in r1, then only b1 is copied to r2. So in our example, r2 contains no master branch, only the b1 branch. 
+
+If we want to push the local changes made in r2 back to r1, call
 ```cmd
 git push
 ```
@@ -138,7 +144,6 @@ git log hello.txt
 git log b1
 git log —-branches
 ```
-When a new branch is created, all commit history is copied from the current branch; when we merge a branch, the commit history of the branch merged in is merged to commit history of the current branch; when we clone a repository, the commit history of the current branch is also copied to the new repository.
 
 ![Working tree, staging area, and Git directory](https://git-scm.com/book/en/v2/images/areas.png)
 
