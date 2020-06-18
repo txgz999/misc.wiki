@@ -55,7 +55,7 @@ The following commands show commit history of the working tree and the commit hi
 git log
 git log hello.txt
 ```
-Notice that each commit has a commit number that is used when we want to refer to this commit in a git command. Notice for long commit history, the command line only shows the last few commits, press enter to see more history, and press q to exit the display mode. The commit history can also be shown in a more compact way using `git log —-oneline`, even the commit number is displayed in a short version there.
+Notice that each commit has a commit number that is used when we want to refer to this commit in a git command. For long commit history, the command line only shows the last few commits, press enter to see more history, and press q to exit the display mode. The commit history can also be shown in a more compact way using `git log —-oneline`, even the commit number is displayed in a short version there.
 
 After the commit, the stage area is in sync with the latest commit in the repository. It is not empty as we may imagine, see the discussion in https://stackoverflow.com/questions/52044294/git-commit-will-move-copy-files-from-staging-area-to-local-branch. If we modify the file and want to commit again, we need again to run `git add` first before running `git commit`. `git stage` is a synonym of `git add`, see https://stackoverflow.com/questions/34175799/differencies-between-git-add-and-git-stage-command. So we can instead use the former if preferred.
 
@@ -73,9 +73,7 @@ Unless explicitly stated, 3 below means the latest commit in 3:
 * 1&2 <= 3: `checkout head`
 * 1&2 <= a commit: `checkout` with the commit number
 
-
-
-Use `git diff` to find the differences between the working directory, the staging area, and all commits:
+Use `git diff` to find the differences between the working tree, the staging area, and all commits in the repository:
 ```cmd
 git diff head
 git diff head hello.txt
@@ -95,7 +93,7 @@ Stash (隐藏) is another useful feature. When we call
 ```cmd
 git stash
 ```
-All tracked files are recorded to a separate place called a stash. The working directory is refreshed with the last committed content. Call `git stash apply` to apply the content in the stash to the working directory, which causes a merge of current content and stashed content. Call `git stash list` to see all stashes. Each stash has an index number based on the order these stashes were created, and the latest one has index number 0. We can supply an index number when calling `git stash apply` to bring any particular stash back to the working directory. Stash is created from the current content of the files tracked in the current branch in the working directory, so its content depends on the branch that was current when the stash was created. Stash does not record the staging area of the branch. Once created, a stash belongs to the repository. We can apply a stash to the working directory no matter if the current branch is the same as the one when the stash was created.
+All tracked files are recorded to a separate place called a stash. The working tree is refreshed with the last committed content. Call `git stash apply` to apply the content in the stash to the working tree, which causes a merge of current content and stashed content. Call `git stash list` to see all stashes. Each stash has an index number based on the order these stashes were created, and the latest one has index number 0. We can supply an index number when calling `git stash apply` to bring any particular stash back to the working directory. Stash is created from the current content of the files tracked in the current branch in the working tree, so its content depends on the branch that was current when the stash was created. Stash does not record the staging area of the branch. Once created, a stash belongs to the repository. We can apply a stash to the working tree no matter if the current branch is the same as the one when the stash was created.
 
 ##### Working across branches in a repository
 
@@ -109,7 +107,7 @@ To switch to work on that branch, use
 ```cmd
 git checkout b1
 ```
-Then the changes we make in the working directory, and stage and commit apply to the b1 branch. If we then checkout master, then the content of the working directory is refreshed automatically to contain the content of the master branch, except those files not tracked in the branch to become current are not affected. To delete a branch, use
+Then the changes we make in the working tree, and `add` and `commit` apply to the b1 branch. If we then checkout master, then the content of the working tree is refreshed automatically to contain the content of the master branch. Untracked files in the working directory are not affected. To delete a branch, use
 ```cmd
 git branch -d b1
 ```
@@ -119,11 +117,11 @@ git merge b1
 ```
 A merge creates a commit on the current branch with a default commit message. We can supply an explicit message if necessary: `git merge b1 -m "Merge b1 into master"`.
 
-Sometimes merge cannot be done automatically, for example, when there are changes for the same file in both branches. Git would modify the file in the working directory to contains changes from both places. Then we can edit that file to resolve conflicts manually. After that file contains the content we want, call `add` then call `commit` to put it in the current branch of the repository.
+Sometimes merge cannot be done automatically, for example, when there are changes for the same file in both branches. Git would modify the file in the working tree to contain changes from both places. Then we can edit that file to resolve conflicts manually. After that file contains the content we want, call `add` then call `commit` to put it in the current branch of the repository.
 
 When we merge a branch to another, the commit history of the branch merged in is merged to commit history of the current branch.
 
-Comparing branch with stash, stash does not hold history. Two stashes cannot be merged. Stash is just a snapshot of the tracked files inside the working directory, so we can recover them back. Consider when we switch branch, the working directory is refreshed by the content of the branch that becomes current. Then how can we prevent the lose of the current not committed changes? Git requires us either commit or stash the current changes before allowing us to switch branch.
+Comparing branch with stash, stash does not hold history. Two stashes cannot be merged. Stash is just a snapshot of the working tree, so we can recover them back. Consider when we switch branch, the working tree is refreshed by the content of the branch that becomes current. Then how can we prevent the lose of the current not committed changes? Git requires us either commit or stash the current changes before allowing us to switch branch.
 
 ##### Working across repositories
 
