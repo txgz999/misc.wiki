@@ -48,7 +48,7 @@ to saves the changes from the staging area to the local repository. Notice that 
 git commit —-amend -m "this is a bug fix"
 ```
 
-After the commit, the stage area is cleared up. If we modify the file and want to commit again, we need again to run `git add` first before running `git commit`. `git stage` is a synonym of `git add`, see https://stackoverflow.com/questions/34175799/differencies-between-git-add-and-git-stage-command. So we can instead use the former if preferred.
+After the commit, the stage area is in sync with the latest commit in the repository. It is not empty as we may imagine, see the discussion in https://stackoverflow.com/questions/52044294/git-commit-will-move-copy-files-from-staging-area-to-local-branch. If we modify the file and want to commit again, we need again to run `git add` first before running `git commit`. `git stage` is a synonym of `git add`, see https://stackoverflow.com/questions/34175799/differencies-between-git-add-and-git-stage-command. So we can instead use the former if preferred.
 
 So files are stored in three places:
 1. working directory: 1 copy
@@ -58,8 +58,8 @@ So files are stored in three places:
 Now let’s just consider the latest version in 3.
 * To sync 2 by 1, use `add`; to sync 3 by 2, use `commit`; there is no way to sync 3 by 1 directly
 * To sync 1 by 2 (i.e. discard changes made in the working directory after last staging), use `checkout`
-* To remove from 2, use `reset`. 1 is not affected. It is not meaningful to sync 2 by 3, which is practically the same as remove from 2
-* To sync 1 by 3 and remove from 2 (i.e. ignore the local change after last commit, and remove it from staging area) use `restore`. If the file is not staged, then `restore` and `checkout` do the same thing
+* To sync 2 by 3, use `reset`. 1 is not affected
+* To sync 1 and 2 by 3, use `restore`
 
 It is possible that certain files or sub directories in the working directory should not be under version control, one such example is the compiled files. To avoid `git status` mentions these untracked files/directories, and `git add *` to include them to the staging area, we better explicitly indicate to exclude these files/directories from git by creating a file .gitignore to list these files and directories. Notice this file itself should a tracked file.
 
