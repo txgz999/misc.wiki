@@ -126,3 +126,4 @@ VS Code gives user an option to automatically stage all changes and commit them 
 
 ###### IDE Support
 * Android Studio: https://javapapers.com/android/android-studio-git-tutorial/
+* Visual Studio 2017: https://docs.microsoft.com/en-us/azure/devops/repos/git/gitquickstart?view=azure-devops&tabs=visual-studio
