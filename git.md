@@ -98,6 +98,8 @@ git stash
 ```
 All tracked files are recorded to a separate place called a stash. The working tree is refreshed with the last committed content. Call `git stash apply` to apply the content in the stash to the working tree, which causes a merge of current content and stashed content. Call `git stash list` to see all stashes. Each stash has an index number based on the order these stashes were created, and the latest one has index number 0. We can supply an index number when calling `git stash apply` to bring any particular stash back to the working directory. Stash is created from the current content of the files tracked in the current branch in the working tree, so its content depends on the branch that was current when the stash was created. Stash does not record the staging area of the branch. Once created, a stash belongs to the repository. We can apply a stash to the working tree no matter if the current branch is the same as the one when the stash was created.
 
+If we simply want to throw away changes in the working tree after the stash is created, then we can avoid the merge by deleting the working tree first before calling `git stash apply`.
+
 ##### Working across branches in a repository
 
 When we call `git init`, a branch named master is created automatically. If we want to create a new branch, say b1, use
