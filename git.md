@@ -47,7 +47,7 @@ The command
 ```cmd
 git status
 ```
-tells if any file in the working tree has been changed after the last commit or after adding it to stage, or any untracked file in the working directory exists except those listed in .gitignore. At the beginning, all files are untracked.
+tells if any file in the working tree has been changed after the last commit or after adding it to stage, or any untracked file in the working directory exists except those listed in .gitignore. At the beginning, all files are untracked. Use `git status —-short` to see a more compact result.
 
 So tracked files are stored in three places:
 1. working tree: 1 copy
