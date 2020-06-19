@@ -173,6 +173,7 @@ VS Code gives user an option to automatically stage all changes and commit them 
 
 ##### Useful cmd commands
 
-* cd, cls, del, dir, mkdir, more/type
+* cd, cls, del, dir, mkdir, more/type, rename
+* to create a new file named my.txt: type nul > my.txt
 * code
 * q
