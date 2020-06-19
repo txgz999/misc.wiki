@@ -1,17 +1,5 @@
-##### Books and Resources
-* [Pro Git](https://git-scm.com/book/en/v2)
-  * [1.3 Getting Started - What is Git?](https://git-scm.com/book/en/v2/Getting-Started-What-is-Git%3F)
-* http://atlassian.com/git/tutorials
-* https://stackoverflow.com/questions/8198105/how-does-git-store-files
-* http://gitbook.liuhui998.com/index.html
-* https://medium.com/@lucasmaurer/git-gud-the-working-tree-staging-area-and-local-repo-a1f0f4822018
-
-##### Useful cmd commands
-* cd, cls, del, dir, mkdir
-* code
-* q
-
 ### Working with Local Repository from Command Line
+
 git commands: add, branch, checkout, clone, commit, init, log, ls-tree, merge, push, reset, restore, revert, rm, show, stash, status
 
 * working within current branch: add, commit, diff, init, log, ls-tree, reset, restore, revert, rm, show, stash, status
@@ -173,3 +161,18 @@ VS Code gives user an option to automatically stage all changes and commit them 
 * Android Studio: https://javapapers.com/android/android-studio-git-tutorial/
 * Visual Studio 2017: https://docs.microsoft.com/en-us/azure/devops/repos/git/gitquickstart?view=azure-devops&tabs=visual-studio
 * Visual Studio Code: https://code.visualstudio.com/docs/editor/versioncontrol
+
+##### Books and Resources
+
+* Pro Git
+  * 1.3 Getting Started - What is Git?
+* http://atlassian.com/git/tutorials
+* https://stackoverflow.com/questions/8198105/how-does-git-store-files
+* http://gitbook.liuhui998.com/index.html
+* https://medium.com/@lucasmaurer/git-gud-the-working-tree-staging-area-and-local-repo-a1f0f4822018
+
+##### Useful cmd commands
+
+* cd, cls, del, dir, mkdir
+* code
+* q
