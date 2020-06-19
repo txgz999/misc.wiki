@@ -173,6 +173,6 @@ VS Code gives user an option to automatically stage all changes and commit them 
 
 ##### Useful cmd commands
 
-* cd, cls, del, dir, mkdir
+* cd, cls, del, dir, mkdir, more/type
 * code
 * q
