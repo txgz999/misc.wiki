@@ -2,7 +2,7 @@
 
 git commands: add, branch, checkout, clone, commit, init, log, ls-tree, merge, mv, push, reset, restore, revert, rm, show, stash, status
 
-* working within current branch: add, commit, diff, init, log, ls-tree, reset, restore, revert, rm, show, stash, status
+* working within current branch: add, commit, diff, init, log, ls-tree, mv, reset, restore, revert, rm, show, stash, status
 * working across branches within a repository: branch, checkout, diff, log, merge, status
 * working across repositories: clone, fetch, pull, push
 
