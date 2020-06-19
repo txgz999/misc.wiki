@@ -88,6 +88,12 @@ All tracked files are recorded to a separate place called a stash. The working t
 
 A stash does not include the staging area when it is created. Therefore when we apply it back to the working tree, the current staging area is not affected.
 
+To rename a file or delete a file use
+```cmd
+git mv currentfilename newfilename
+git rm filename
+```
+
 ##### Working across branches in a repository
 
 When we call `git init`, a branch named master is created automatically. If we want to create a new branch, say b1, use
