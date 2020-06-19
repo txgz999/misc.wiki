@@ -93,6 +93,7 @@ To rename a file or delete a file use
 git mv currentfilename newfilename
 git rm filename
 ```
+These commands affect both working tree and staging area, so there is no need to rename or delete file in file system first. But if we do rename or delete file outside git, we still have to inform git using the commands above.
 
 ##### Working across branches in a repository
 
