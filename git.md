@@ -1,6 +1,6 @@
 ### Working with Local Repository from Command Line
 
-git commands: add, branch, checkout, clone, commit, init, log, ls-tree, merge, push, reset, restore, revert, rm, show, stash, status
+git commands: add, branch, checkout, clone, commit, init, log, ls-tree, merge, mv, push, reset, restore, revert, rm, show, stash, status
 
 * working within current branch: add, commit, diff, init, log, ls-tree, reset, restore, revert, rm, show, stash, status
 * working across branches within a repository: branch, checkout, diff, log, merge, status
