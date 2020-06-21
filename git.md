@@ -1,3 +1,5 @@
+Git is a version control system, which can be downloaded from https://git-scm.com/downloads.
+
 ### Working with Local Repository from Command Line
 
 git commands: add, branch, checkout, clone, commit, init, log, ls-tree, merge, mv, push, reset, restore, revert, rm, show, stash, status
@@ -6,7 +8,7 @@ git commands: add, branch, checkout, clone, commit, init, log, ls-tree, merge, m
 * working across branches within a repository: branch, checkout, diff, log, merge, status
 * working across repositories: clone, fetch, pull, push
 
-We can use git with local repository alone without having a shared repository. I believe git is installed on my machine as part of the Visual Studio Code installation. I can run git commands from command line.
+We can use git with local repository alone without having a shared repository.
 ```cmd
 git
 git —-version
