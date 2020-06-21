@@ -167,7 +167,9 @@ Why do we need stage?
 VS Code gives user an option to automatically stage all changes and commit them directly.
 
 ###### IDE Support
-* Android Studio: https://javapapers.com/android/android-studio-git-tutorial/
+* Android Studio
+  * https://javapapers.com/android/android-studio-git-tutorial/
+  * https://code.tutsplus.com/tutorials/working-with-git-in-android-studio--cms-30514
 * Visual Studio 2017: https://docs.microsoft.com/en-us/azure/devops/repos/git/gitquickstart?view=azure-devops&tabs=visual-studio
 * Visual Studio Code: https://code.visualstudio.com/docs/editor/versioncontrol
 
