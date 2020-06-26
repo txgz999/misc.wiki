@@ -188,3 +188,5 @@ VS Code gives user an option to automatically stage all changes and commit them 
 * to create a new file named my.txt: type nul > my.txt
 * code
 * q
+
+* create .gitignore from the Windows Explorer: enter the name as .gitignore.
