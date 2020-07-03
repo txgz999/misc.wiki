@@ -6,7 +6,7 @@ git commands: add, branch, checkout, clone, commit, init, log, ls-tree, merge, m
 
 * working within current branch: add, commit, diff, init, log, ls-tree, mv, reset, restore, revert, rm, show, stash, status
 * working across branches within a repository: branch, checkout, diff, log, merge, status
-* working across repositories: clone, fetch, pull, push
+* working across repositories: clone, fetch, pull, push, remote
 
 We can use git with local repository alone without having a shared repository.
 ```cmd
@@ -140,6 +140,20 @@ If we want to push the local changes made in r2 back to r1, call
 git push
 ```
 Notice when we push the changes from r2/b1 to r1/b1, the latter cannot be checked out at that time, so we need to checkout another branch, say master, in r1 first.
+
+If we want to work on a git project in a remote git server, we can use create a local repository and working tree using `git clone`:
+```cmd
+git clone <remote repository url>
+```
+If we already have a local repository, want to host it to a remote git server. After creating a project on that server, run
+```cmd
+git remote add origin <remote repository url>
+```
+Either way establishes the relationship between local repository and report git server
+```cmd
+git push -u origin
+```
+This command pushes the current branch. If we want to push all branches, use the `-all` option.
 
 The `log` command discussed can be used to display the commit history of the current branch, the commit history of one particular file in the current branch, the commit history of a branch, and the commit history for all branches, respectively, as below:
 ```cmd
