@@ -163,7 +163,7 @@ git log b1
 git log —-branches
 ```
 
-There is a concept called fork not existing in git, but is supported by many git repository hosting services like GitHub and GitLab.
+There is a concept called **fork** not existing in git, but is supported by many git repository hosting services like GitHub and GitLab. We can fork someone’s repository to get a repository of our own in that hosting service with same content then clone the forked repository to local to work on. To our local repository, the forked remote repository is its **origin***, and the remote repository we forked from is called **upstream**. For details, see https://stackoverflow.com/questions/9257533/what-is-the-difference-between-origin-and-upstream-on-github. 
 
 ![Working tree, staging area, and Git directory](https://git-scm.com/book/en/v2/images/areas.png)
 
