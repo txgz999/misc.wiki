@@ -163,6 +163,8 @@ git log b1
 git log —-branches
 ```
 
+There is a concept called fork not existing in git, but is supported by many git repository hosting services like GitHub and GitLab.
+
 ![Working tree, staging area, and Git directory](https://git-scm.com/book/en/v2/images/areas.png)
 
 ##### Stage, Commit and Push
