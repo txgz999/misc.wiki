@@ -198,6 +198,7 @@ VS Code gives user an option to automatically stage all changes and commit them 
 * http://gitbook.liuhui998.com/index.html
 * https://medium.com/@lucasmaurer/git-gud-the-working-tree-staging-area-and-local-repo-a1f0f4822018
 * https://about.gitlab.com/images/press/git-cheat-sheet.pdf
+* https://m.youtube.com/watch?v=SWYqp7iY_Tc
 
 ##### Useful cmd commands
 
