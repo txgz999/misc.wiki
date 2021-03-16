@@ -113,7 +113,7 @@ Then the changes we make in the working tree, and `add` and `commit` apply to th
 ```cmd
 git branch -d b1
 ```
-After we work on a branch, we may want to merge the changes back to the master branch (or another branch). We need to make all changes in the current branch (b1) are committed, then call `git checkout master` to switch to the master branch, then call
+After we work on a branch, we may want to merge the changes back to the master branch (or another branch). We need to commit all changes in the current branch (b1), then call `git checkout master` to switch to the master branch, then call
 ```cmd
 git merge b1
 ```
@@ -121,7 +121,7 @@ A merge creates a commit on the current branch with a default commit message. We
 
 Sometimes merge cannot be done automatically, for example, when there are changes for the same file in both branches. Git would modify the file in the working tree to contain changes from both places. Then we can edit that file to resolve conflicts manually. After that file contains the content we want, call `add` then call `commit` to put it in the current branch of the repository.
 
-When we merge a branch to another, the commit history of the branch merged in is merged to commit history of the current branch.
+When we merge a branch to another, the commit history of the branch merged in is merged to the commit history of the current branch.
 
 Comparing branch with stash, stash does not hold history. Two stashes cannot be merged. Stash is just a snapshot of the working tree, so we can recover them back. Consider when we switch branch, the working tree is refreshed by the content of the branch that becomes current. Then how can we prevent the lose of the current not committed changes? For this purpose, git requires us either commit or stash the current changes before allowing us to switch branch.
 
