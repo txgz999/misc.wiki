@@ -149,7 +149,7 @@ If we already have a local repository, want to host it to a remote git server. A
 ```cmd
 git remote add origin <remote repository url>
 ```
-Either way establishes the relationship between local repository and report git server
+Either way establishes the relationship between local repository and remote git server
 ```cmd
 git push -u origin
 ```
