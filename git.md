@@ -131,9 +131,13 @@ Stash is created from the current content of the files tracked in the current br
 
 Use
 ```cmd
+git clone r1
+```
+to create a new repository with the same name as r1 as a subfolder of the current folder, copied from the existing repository r1 (including path), which is called origin of the new repository. Alternative use
+```cmd
 git clone r1 r2
 ```
-to create a new repository r2, copied from the existing repository r1 (called origin). Then we can work on this local branch independently. Not every branch is copied. Only the checkout/current/active one is copied. The commit history of that branch is also copied. Say I last checked out the b1 branch in r1, then only b1 is copied to r2. So in our example, r2 contains no master branch, only the b1 branch. 
+to create a new repository r2. Then we can work on this local branch independently. Not every branch of the origin is copied. Only the checkout/current/active one is copied. The commit history of that branch is also copied. Say I last checked out the b1 branch in r1, then only b1 is copied to r2. So in our example, r2 contains no master branch, only the b1 branch. 
 
 If we want to push the local changes made in r2 back to r1, call
 ```cmd
