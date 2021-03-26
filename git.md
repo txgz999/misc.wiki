@@ -40,6 +40,8 @@ The following commands show commit history of the working tree and the commit hi
 ```cmd
 git log
 git log hello.txt
+git log --oneline
+git log --oneline hello.txt
 ```
 Notice that each commit has a commit number that is used when we want to refer to this commit in a git command. For long commit history, the command line only shows the last few commits, press enter to see more history, and press q to exit the display mode. The commit history can also be shown in a more compact way using `git log —-oneline`, even the commit number is displayed in a short version there. Use `git show` with a commit number to see what changes are made in that commit, and `git ls-tree` with a commit number to see what files are included in that commit, even if there is no change to some of these files in that commit.
 
