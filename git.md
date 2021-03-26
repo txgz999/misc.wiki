@@ -82,7 +82,7 @@ where numbers above represent commit numbers. In summary,
 * compare latest commit with commit 85125aa: `git diff 85125aa 3effd83`
 * compare commit 85125aa with commit 3effd83: `git diff 85125aa 3effd83`
 
-The parameter `staged` above means the staging area, and is equivalent to `cached`.
+The option `--staged` above means the staging area, and is equivalent to `--cached`.
 
 Stash (隐藏) is another useful feature. When we call
 ```cmd
